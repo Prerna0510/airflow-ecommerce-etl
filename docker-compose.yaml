@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  airflow-webserver:
+    image: apache/airflow:2.8.1
+    depends_on:
+      - postgres
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__WEBSERVER__SECRET_KEY: my_shared_secret_key_123
+      AWS_ACCESS_KEY_ID: AKIATT2TM5TY2UO5MA5V
+      AWS_SECRET_ACCESS_KEY: DlRrF2BY58oj+s5OKDxY2uq0CyONYuh28rCGJQ/9
+      AWS_DEFAULT_REGION: eu-north-1
+      _PIP_ADDITIONAL_REQUIREMENTS: requests pandas psycopg2-binary boto3 pyarrow
+
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/airflow/scripts
+      - ./data:/opt/airflow/data
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "
+      airflow db migrate &&
+      airflow users create
+        --username admin
+        --password admin
+        --firstname admin
+        --lastname admin
+        --role Admin
+        --email admin@test.com || true &&
+      airflow webserver
+      "
+
+  airflow-scheduler:
+    image: apache/airflow:2.8.1
+    depends_on:
+      - postgres
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__WEBSERVER__SECRET_KEY: my_shared_secret_key_123
+      AWS_ACCESS_KEY_ID: AKIATT2TM5TY2UO5MA5V
+      AWS_SECRET_ACCESS_KEY: DlRrF2BY58oj+s5OKDxY2uq0CyONYuh28rCGJQ/9
+      AWS_DEFAULT_REGION: eu-north-1
+      _PIP_ADDITIONAL_REQUIREMENTS: requests pandas psycopg2-binary boto3 pyarrow
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/airflow/scripts
+      - ./data:/opt/airflow/data
+    command: airflow scheduler
+volumes:
+  postgres_data:
