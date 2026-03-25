@@ -19,8 +19,8 @@ services:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       AIRFLOW__WEBSERVER__SECRET_KEY: my_shared_secret_key_123
-      AWS_ACCESS_KEY_ID: AKIATT2TM5TY2UO5MA5V
-      AWS_SECRET_ACCESS_KEY: DlRrF2BY58oj+s5OKDxY2uq0CyONYuh28rCGJQ/9
+      AWS_ACCESS_KEY_ID: AWS key ID
+      AWS_SECRET_ACCESS_KEY: Aws access key
       AWS_DEFAULT_REGION: eu-north-1
       _PIP_ADDITIONAL_REQUIREMENTS: requests pandas psycopg2-binary boto3 pyarrow
 
@@ -52,8 +52,8 @@ services:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       AIRFLOW__WEBSERVER__SECRET_KEY: my_shared_secret_key_123
-      AWS_ACCESS_KEY_ID: AKIATT2TM5TY2UO5MA5V
-      AWS_SECRET_ACCESS_KEY: DlRrF2BY58oj+s5OKDxY2uq0CyONYuh28rCGJQ/9
+      AWS_ACCESS_KEY_ID: Aws key id
+      AWS_SECRET_ACCESS_KEY: AWs secret access key
       AWS_DEFAULT_REGION: eu-north-1
       _PIP_ADDITIONAL_REQUIREMENTS: requests pandas psycopg2-binary boto3 pyarrow
     volumes:
